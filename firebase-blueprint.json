@@ -1,0 +1,212 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, fitness goals, mandatory kg weight, and app preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated user UID" },
+        "name": { "type": "string", "description": "User display name" },
+        "age": { "type": "integer", "description": "Age in years (10-100)" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE"] },
+        "heightCm": { "type": "integer", "description": "Height in cm (100-250)" },
+        "weightKg": { "type": "number", "description": "Mandatory body weight in kg (20-300)" },
+        "goal": { "type": "string", "enum": ["CUT", "BULK", "LOSE_WEIGHT", "GENERAL_FITNESS"] },
+        "experience": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "workoutDaysPerWeek": { "type": "integer", "description": "Training days per week (1-7)" },
+        "dailyStepGoal": { "type": "integer", "description": "Daily step target (default 8000)" },
+        "strideLengthMeters": { "type": "number", "description": "Step stride length in meters (default 0.75)" },
+        "stepsEnabled": { "type": "boolean" },
+        "stepGoalNotifyEnabled": { "type": "boolean" },
+        "addWorkoutCaloriesToDaily": { "type": "boolean" },
+        "addStepCaloriesToDaily": { "type": "boolean" },
+        "reduceMotion": { "type": "boolean" },
+        "remindersEnabled": { "type": "boolean" },
+        "reminderHour": { "type": "integer" },
+        "reminderMinute": { "type": "integer" },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "name", "age", "gender", "heightCm", "weightKg",
+        "goal", "experience", "workoutDaysPerWeek", "dailyStepGoal",
+        "strideLengthMeters", "stepsEnabled", "stepGoalNotifyEnabled",
+        "addWorkoutCaloriesToDaily", "addStepCaloriesToDaily", "reduceMotion",
+        "remindersEnabled", "reminderHour", "reminderMinute", "onboardingCompleted",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "WeightEntry": {
+      "title": "WeightEntry",
+      "description": "Body weight measurement in kilograms.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "dateKey": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "weightKg", "dateKey", "createdAt", "updatedAt"]
+    },
+    "EquipmentItem": {
+      "title": "EquipmentItem",
+      "description": "Home workout equipment owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "category": { "type": "string", "enum": ["CARDIO", "WEIGHTS", "BODYWEIGHT", "ACCESSORY"] },
+        "weightKg": { "type": "number" },
+        "available": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nameAr", "category", "available", "createdAt", "updatedAt"]
+    },
+    "WorkoutDay": {
+      "title": "WorkoutDay",
+      "description": "Scheduled workout day in the weekly calendar.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dayOfWeek": { "type": "string" },
+        "dayOrder": { "type": "integer" },
+        "dayType": { "type": "string" },
+        "customTitle": { "type": "string" },
+        "exercises": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dayOfWeek", "dayOrder", "dayType", "customTitle", "exercises", "createdAt", "updatedAt"]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "Completed workout session with logged sets, volume, and calories burned.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dayId": { "type": "string" },
+        "dayTitle": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "startedAtMillis": { "type": "integer" },
+        "endedAtMillis": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "totalVolumeKg": { "type": "number" },
+        "totalSets": { "type": "integer" },
+        "exerciseCount": { "type": "integer" },
+        "estimatedCaloriesBurned": { "type": "number" },
+        "notes": { "type": "string" },
+        "sets": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "dayId", "dayTitle", "dateKey", "startedAtMillis", "endedAtMillis",
+        "durationMinutes", "totalVolumeKg", "totalSets", "exerciseCount",
+        "estimatedCaloriesBurned", "sets", "createdAt", "updatedAt"
+      ]
+    },
+    "PersonalRecord": {
+      "title": "PersonalRecord",
+      "description": "Best performance and progressive overload streak for a specific exercise.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "exerciseId": { "type": "string" },
+        "exerciseNameAr": { "type": "string" },
+        "maxWeightKg": { "type": "number" },
+        "bestReps": { "type": "integer" },
+        "bestVolumeKg": { "type": "number" },
+        "consecutiveSuccessSessions": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "exerciseId", "exerciseNameAr", "maxWeightKg", "bestReps",
+        "bestVolumeKg", "consecutiveSuccessSessions", "dateKey", "createdAt", "updatedAt"
+      ]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Logged meal with items, calories, and macros.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "mealType": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"] },
+        "timeText": { "type": "string" },
+        "source": { "type": "string", "enum": ["AI_TEXT", "AI_PHOTO", "MANUAL"] },
+        "items": { "type": "array" },
+        "totalCalories": { "type": "number" },
+        "totalProtein": { "type": "number" },
+        "totalCarbs": { "type": "number" },
+        "totalFat": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "dateKey", "mealType", "timeText", "source", "items",
+        "totalCalories", "totalProtein", "totalCarbs", "totalFat", "createdAt", "updatedAt"
+      ]
+    },
+    "StepLog": {
+      "title": "StepLog",
+      "description": "Daily step counter record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "steps": { "type": "integer" },
+        "goal": { "type": "integer" },
+        "distanceMeters": { "type": "number" },
+        "activeMinutes": { "type": "integer" },
+        "estimatedCalories": { "type": "number" },
+        "manualOverride": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "dateKey", "steps", "goal", "distanceMeters",
+        "activeMinutes", "estimatedCalories", "manualOverride", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and preferences"
+    },
+    "/users/{userId}/weightEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/WeightEntry" },
+      "description": "User body weight log entries"
+    },
+    "/users/{userId}/equipment/{equipmentId}": {
+      "schema": { "$ref": "#/entities/EquipmentItem" },
+      "description": "User home gym equipment list"
+    },
+    "/users/{userId}/workoutDays/{dayId}": {
+      "schema": { "$ref": "#/entities/WorkoutDay" },
+      "description": "Weekly workout schedule days"
+    },
+    "/users/{userId}/workoutSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "Completed workout sessions"
+    },
+    "/users/{userId}/personalRecords/{exerciseId}": {
+      "schema": { "$ref": "#/entities/PersonalRecord" },
+      "description": "Personal records and progressive overload state per exercise"
+    },
+    "/users/{userId}/mealLogs/{mealId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "Daily nutrition and meal logs"
+    },
+    "/users/{userId}/stepLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/StepLog" },
+      "description": "Daily step counter logs"
+    }
+  }
+}

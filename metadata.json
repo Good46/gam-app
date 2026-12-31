@@ -1,0 +1,6 @@
+{
+  "name": "تمرين البيت",
+  "description": "تطبيق اللياقة المنزلية الشامل: جدول تمارين أسبوعي، عرض مرئي للحركة، حساب السعرات بالذكاء الاصطناعي، وعدّاد خطوات يومي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
